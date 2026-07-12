@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="./css/output.css">
+</head>
+
+<body class="bg-neutral font-inter relative">
+
+    <!-- Sign Up Modal -->
+    <div class="modal modal-signup hidden fixed inset-0 bg-neutral-800/70 z-50 items-center justify-center px-4"
+        role="dialog" aria-modal="true" aria-labelledby="signup-title">
+
+        <div class="w-full max-w-sm bg-white rounded-xl shadow-lg flex flex-col gap-y-5 p-6 relative">
+
+            <button type="button" class="btn-close-modal absolute top-4 right-4 text-gray-400 hover:text-gray-700"
+                aria-label="Close">
+                ✕
+            </button>
+
+            <h2 id="signup-title" class="text-center text-2xl font-bold">Sign Up</h2>
+
+            <form class="flex flex-col gap-y-4">
+                <div>
+                    <label for="signup-username" class="sr-only">Username</label>
+                    <input id="signup-username" name="username"
+                        class="w-full focus:outline-none border border-gray-300 px-3 py-3 rounded-lg focus:border-primary"
+                        type="text" placeholder="Username" required autocomplete="username">
+                </div>
+
+                <div>
+                    <label for="signup-password" class="sr-only">Password</label>
+                    <input id="signup-password" name="password"
+                        class="w-full focus:outline-none border border-gray-300 px-3 py-3 rounded-lg focus:border-primary"
+                        type="password" placeholder="Password" required autocomplete="new-password">
+                </div>
+
+                <div class="flex items-center justify-end mt-2 gap-x-3">
+                    <button type="button"
+                        class="btn-close-modal cursor-pointer bg-gray-100 text-gray-700 px-6 py-2 rounded-xl hover:bg-gray-200">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                        class="btn-confirm cursor-pointer bg-primary-darker text-white px-6 py-2 rounded-xl hover:bg-primary">
+                        Confirm
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete All Modal -->
+    <div class="modal modal-delete hidden fixed inset-0 bg-neutral-800/70 z-50 items-center justify-center px-4"
+        role="dialog" aria-modal="true" aria-labelledby="delete-title">
+
+        <div class="w-full max-w-sm bg-white rounded-xl shadow-lg flex flex-col gap-y-5 p-6 relative">
+
+            <button type="button" class="btn-close-modal absolute top-4 right-4 text-gray-400 hover:text-gray-700"
+                aria-label="Close">
+                ✕
+            </button>
+
+            <h2 id="delete-title" class="text-center text-2xl font-bold">Delete All Tasks</h2>
+
+            <p class="text-center text-gray-600">
+                Are you sure you want to delete all of your tasks? This action cannot be undone.
+            </p>
+
+            <div class="flex items-center justify-end mt-2 gap-x-3">
+                <button type="button"
+                    class="btn-close-modal cursor-pointer bg-gray-100 text-gray-700 px-6 py-2 rounded-xl hover:bg-gray-200">
+                    Cancel
+                </button>
+                <button type="button"
+                    class="btn-delete-modal cursor-pointer bg-red-600 text-white px-6 py-2 rounded-xl hover:bg-red-700">
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Modal -->
+    <div class="modal modal-logout hidden fixed inset-0 bg-neutral-800/70 z-50 items-center justify-center px-4"
+        role="dialog" aria-modal="true" aria-labelledby="delete-title">
+
+        <div class="w-full max-w-sm bg-white rounded-xl shadow-lg flex flex-col gap-y-5 p-6 relative">
+
+            <button type="button" class="btn-close-modal absolute top-4 right-4 text-gray-400 hover:text-gray-700"
+                aria-label="Close">
+                ✕
+            </button>
+
+            <h2 id="logout-title" class="text-center text-2xl font-bold">Logout</h2>
+
+            <p class="text-center text-gray-600">
+                Are you sure you want to logout of your account?
+            </p>
+
+            <div class="flex items-center justify-end mt-2 gap-x-3">
+                <button type="button"
+                    class="btn-close-modal cursor-pointer bg-gray-100 text-gray-700 px-6 py-2 rounded-xl hover:bg-gray-200">
+                    Cancel
+                </button>
+                <button type="button"
+                    class="btn-logout-modal cursor-pointer bg-red-600 text-white px-6 py-2 rounded-xl hover:bg-red-700">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container flex gap-y-4 flex-col justify-center max-w-2xl">
+
+        <!-- Header and Add task input -->
+        <div class="sticky top-0 bg-neutral z-30">
+            <!-- Header -->
+            <header class="px-4 py-4 flex items-center justify-between">
+
+                <!-- Sign Up Button -->
+                <a href="#" class="btn-signup bg-white py-2 px-5 rounded-xl shadow">
+                    Sign Up
+                </a>
+
+                <!-- User Profile -->
+                <a href="#" class="btn-logout">
+                    <div class="user-profile hidden items-center justify-center gap-x-3">
+                        <img class="user-image size-10 rounded-full" src="./images/shervin.jpg" alt="Shervin Logo">
+                        <h1 class="user-name font-bold text-lg">Hi, Shervin</h1>
+                    </div>
+                </a>
+
+                <!-- Delete Icon -->
+                <a href="#" class="btn-delete-all bg-neutral-lighter p-4 rounded-xl ">
+                    <img class="size-4" src="images/ic_delete.svg" alt="Icon Delete">
+                </a>
+
+            </header>
+
+            <!-- Add Task Input -->
+            <form class="px-4 py-2 mb-4 mx-4 bg-white rounded-xl shadow flex justify-between items-center">
+
+                <!-- Input add a new Task -->
+                <input class="input-add-task flex-1 mr-3 py-3 focus:outline-none cursorc" type="text"
+                    placeholder="Add a new task...">
+
+                <!-- Button Submit Task -->
+                <button href="#"
+                    class="btn-add-task hover:bg-primary bg-primary-darker size-10 rounded-full flex items-center justify-center cursor-pointer transition-all duration-100">
+
+                    <!-- Icon Plus -->
+                    <img src="images/ic_plus.svg" alt="Icon Plus">
+                </button>
+
+            </form>
+        </div>
+
+        <!-- Task list -->
+        <ul id="todo-list" class="flex-col gap-y-3 mx-4 mb-4 hidden">
+
+
+        </ul>
+
+        <div class="message-box flex items-center justify-center z-20 absolute inset-0 h-screen">
+            <h2 class="message text-xl font-bold bg-white px-12 py-4 rounded-xl shadow">
+                Please sign up to your account
+            </h2>
+        </div>
+
+    </div>
+
+    <script src="./js/script.js" defer></script>
+
+</body>
+
+</html>
